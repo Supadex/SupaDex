@@ -83,3 +83,20 @@ seed = "0x5eed2026"
 runs = 256
 depth = 128
 fail_on_revert = false
+
+***REMOVED*** T-6 strict-revert profile: ONLY this profile sets fail_on_revert = true. The global
+***REMOVED*** [invariant] and [profile.ci.invariant] sections stay false (founder constraint):
+***REMOVED*** CrossProtocolInvariant handlers intentionally encounter expected economic reverts
+***REMOVED*** (slippage, liquidity constraints, configured bounds), and a global flip would turn
+***REMOVED*** legitimate economics into false positives. The strict suite
+***REMOVED*** (test/invariant/StrictRevertInvariant.t.sol) runs under this profile; its handlers
+***REMOVED*** catch every revert and classify it through test/invariant/RevertClassifier.sol, so
+***REMOVED*** any uncaught revert fails the run here AND any classified-unexpected revert fails
+***REMOVED*** invariant_noUnexpectedReverts under every profile.
+[profile.strict.invariant]
+runs = 256
+depth = 128
+fail_on_revert = true
+
+[profile.strict.fuzz]
+runs = 1024
