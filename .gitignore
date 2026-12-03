@@ -15,7 +15,6 @@ out/
 tmp/
 
 ***REMOVED*** Dotenv file
-
 !.env.example
 
 ***REMOVED*** Local AI and tracking files
@@ -32,7 +31,4 @@ cache-legacy/
 out-cov/
 cache-cov/
 lcov.info
-
-
-
 node_modules
