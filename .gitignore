@@ -22,7 +22,6 @@ ROADMAP.md
 AGENTS.md
 PROGRESS.md
 .cursorrules
-
 .agents/skills/supadex-development
 out-dev/
 cache-dev/
@@ -31,5 +30,4 @@ cache-legacy/
 out-cov/
 cache-cov/
 lcov.info
-
 node_modules
