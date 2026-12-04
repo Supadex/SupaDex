@@ -15,8 +15,6 @@ out/
 tmp/
 
 ***REMOVED*** Dotenv file
-.env
-.env.*
 !.env.example
 
 ***REMOVED*** Local AI and tracking files
@@ -24,7 +22,6 @@ ROADMAP.md
 AGENTS.md
 PROGRESS.md
 .cursorrules
-
 .agents/skills/supadex-development
 out-dev/
 cache-dev/
@@ -33,3 +30,4 @@ cache-legacy/
 out-cov/
 cache-cov/
 lcov.info
+node_modules

@@ -55,6 +55,22 @@ via_ir = false
 optimizer = true
 optimizer_runs = 200
 
+***REMOVED*** Halmos profile (T-5, audit closure): inherits the whole default compiler
+***REMOVED*** pipeline and overrides exactly one setting. Foundry 1.10 dynamically links
+***REMOVED*** `new` deployments inside test contracts through vm.deployCode by default
+***REMOVED*** ("dynamic test linking"), and Halmos 0.3.3 does not implement the deployCode
+***REMOVED*** cheatcode, so any formal test that deploys a contract (e.g. CircuitBreaker)
+***REMOVED*** fails in setUp() under the default profile. Disabling it here makes every
+***REMOVED*** `new` compile to a plain CREATE, which Halmos executes. Scoped to this
+***REMOVED*** profile only: default / ci / dev / legacy compilation is unchanged.
+***REMOVED*** NOTE: the setting cannot be passed to Halmos's internal `forge build` via a
+***REMOVED*** CLI flag (Halmos has no build-args passthrough) and neither
+***REMOVED*** FOUNDRY_NO_DYNAMIC_TEST_LINKING nor NO_DYNAMIC_TEST_LINKING is honoured by
+***REMOVED*** forge 1.10.0 (both verified to have no effect, 26 Nov 2026), so a profile
+***REMOVED*** is the only declarative route. [invariant] / [profile.ci.invariant] untouched.
+[profile.halmos]
+dynamic_test_linking = false
+
 ***REMOVED*** CI profile (Edith remediation-3 condition 1): same compiler pipeline as default, with a PINNED fuzz seed so CI is
 ***REMOVED*** reproducible. Randomised seeds run in the separate `fuzz-random-seed` job (.github/workflows/test.yml), which
 ***REMOVED*** prints its seed so any failure can be replayed with `FOUNDRY_PROFILE=ci forge test --fuzz-seed <seed>`.
@@ -67,3 +83,20 @@ seed = "0x5eed2026"
 runs = 256
 depth = 128
 fail_on_revert = false
+
+***REMOVED*** T-6 strict-revert profile: ONLY this profile sets fail_on_revert = true. The global
+***REMOVED*** [invariant] and [profile.ci.invariant] sections stay false (founder constraint):
+***REMOVED*** CrossProtocolInvariant handlers intentionally encounter expected economic reverts
+***REMOVED*** (slippage, liquidity constraints, configured bounds), and a global flip would turn
+***REMOVED*** legitimate economics into false positives. The strict suite
+***REMOVED*** (test/invariant/StrictRevertInvariant.t.sol) runs under this profile; its handlers
+***REMOVED*** catch every revert and classify it through test/invariant/RevertClassifier.sol, so
+***REMOVED*** any uncaught revert fails the run here AND any classified-unexpected revert fails
+***REMOVED*** invariant_noUnexpectedReverts under every profile.
+[profile.strict.invariant]
+runs = 256
+depth = 128
+fail_on_revert = true
+
+[profile.strict.fuzz]
+runs = 1024
