@@ -1,11 +1,11 @@
-***REMOVED***!/usr/bin/env bash
-***REMOVED*** SupaDex official local seed — LOCAL ANVIL (chain 31337) ONLY.
-***REMOVED*** Usage:
-***REMOVED***   script/seed-local.sh all                 ***REMOVED*** deploy + seed 5 pools + mock feeds + timelock-wire LVR oracle
-***REMOVED***   script/seed-local.sh state <STATE> [N]   ***REMOVED*** fresh | stale [age] | invalid | reverting | deviate [bps]
-***REMOVED***                                            ***REMOVED*** seq-down | seq-up | seq-recent [secs]
-***REMOVED*** Env: RPC_URL (default http://127.0.0.1:8545), FOUNDRY_PROFILE (default: repo default, via-IR).
-***REMOVED*** Keys are anvil's PUBLIC deterministic dev keys; the script refuses any chain other than 31337.
+#!/usr/bin/env bash
+# SupaDex official local seed — LOCAL ANVIL (chain 31337) ONLY.
+# Usage:
+#   script/seed-local.sh all                 # deploy + seed 5 pools + mock feeds + timelock-wire LVR oracle
+#   script/seed-local.sh state <STATE> [N]   # fresh | stale [age] | invalid | reverting | deviate [bps]
+#                                            # seq-down | seq-up | seq-recent [secs]
+# Env: RPC_URL (default http://127.0.0.1:8545), FOUNDRY_PROFILE (default: repo default, via-IR).
+# Keys are anvil's PUBLIC deterministic dev keys; the script refuses any chain other than 31337.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 RPC="${RPC_URL:-http://127.0.0.1:8545}"
@@ -20,7 +20,7 @@ A=(0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 0x70997970C51812dc3A010C7d01b50e0d
    0x976EA74026E726554dB657fA54763abd0C3a0aa9 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955
    0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720)
 
-addr() { ***REMOVED*** contract name from the deploy broadcast (last CREATE of that name)
+addr() { # contract name from the deploy broadcast (last CREATE of that name)
   jq -r --arg n "$1" '[.transactions[] | select(.transactionType=="CREATE" and .contractName==$n) | .contractAddress] | last' \
     broadcast/DeploySupaDex.s.sol/31337/run-latest.json
 }

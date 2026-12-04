@@ -58,7 +58,7 @@ library NFTDescriptorLib {
             l.symbol0,
             "/",
             l.symbol1,
-            " ***REMOVED***",
+            " #",
             tokenId.toString(),
             '","description":"SupaDex liquidity position NFT (',
             l.curveLabel,

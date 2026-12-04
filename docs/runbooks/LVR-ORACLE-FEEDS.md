@@ -1,15 +1,15 @@
-***REMOVED*** Runbook: configuring an LVR oracle feed (ADR-0009)
+# Runbook: configuring an LVR oracle feed (ADR-0009)
 
 Status: draft for review (Edith / Jexi). PRODUCTION READINESS NOT ESTABLISHED.
 
-***REMOVED******REMOVED*** What is acceptable
+## What is acceptable
 - **Only official Chainlink proxies, on the same chain, for the direct pair.** The feed must price base/quote itself. No composite or derived feeds (for example ETH/USD × USD/USDC), no feeds bridged from another chain, no third-party "Chainlink-compatible" feeds, and never the test-only `MockChainlinkAggregator` (it refuses to deploy outside anvil 31337).
 - One plugin per pool. An LVR pool cannot also use AntiJIT. If both are needed, the answer is a purpose-built combined plugin, reviewed as one unit (ADR-0009 9-D).
 
-***REMOVED******REMOVED*** Registry (config/oracle-feeds.json)
+## Registry (config/oracle-feeds.json)
 For each feed, one reviewer copies these fields from the Chainlink feed page (data.chain.link / docs.chain.link): proxy address, exact `description()`, decimals, heartbeat, deviation threshold, the pool tokens (base/quote), and on L2s the official sequencer-uptime feed. A second reviewer re-checks every field and records the source URL. **No production entries exist yet.**
 
-***REMOVED******REMOVED*** Procedure (every `setOracleConfig` / `setSequencerUptimeFeed`)
+## Procedure (every `setOracleConfig` / `setSequencerUptimeFeed`)
 1. **Fail closed (ADR-0009, remediation-4):** on every chain except the explicit exemption allowlist in `ChainIds.isSequencerExempt` (Ethereum 1, Sepolia 11155111, Holesky 17000, Hoodi 560048, BNB 56/97, Avalanche 43114, Gnosis 100, Fantom 250, Polygon PoS 137 / Amoy 80002, anvil 31337), the sequencer-uptime feed must be set first. This includes every rollup (Base, OP, Arbitrum, Linea, Scroll, zkSync, Polygon zkEVM 1101, Mantle 5000, Blast 81457), Monad and any unknown chain id. If no official Chainlink uptime feed exists on that chain, LVR external feeds cannot be configured there (pools keep endogenous pricing). `requiresSequencerFeed(chainId)` on the plugin exposes the rule. Grace must be ≥ 3,600 s, and 3,600 s is recommended. The plugin enforces this: `setOracleConfig` reverts `InvalidOracleConfig(9)` without one.
    - **Why the validator-set chains are exempt (Edith, ADR-0009):** BNB, Avalanche, Gnosis, Fantom and Polygon PoS have no single sequencer. Polygon PoS checkpointing to Ethereum affects finality, not swap liveness, and Chainlink publishes no uptime feed for it.
    - **Exemption does not approve any feed.** Every price feed on an exempt chain must still be a verified official same-chain Chainlink direct-pair proxy (rules above, two reviewers). **Fantom 250:** nothing is configured unless the feed is verified at deploy time (Fantom is being superseded by Sonic; feed availability may change).
@@ -25,7 +25,7 @@ For each feed, one reviewer copies these fields from the Chainlink feed page (da
 4. Schedule the call on the timelock (48 h minimum delay on value-bearing chains). Publish the calldata, the registry entry and the dry-run output so the canceller and the community can review them during the delay.
 5. After execution, run OracleConfigCheck again against the live chain (read-only).
 
-***REMOVED******REMOVED*** Frontend feed allowlist (APUS-SDX070-006): the admin page only
+## Frontend feed allowlist (APUS-SDX070-006): the admin page only
 The SupaDex admin page (Supadex_Admin-page) has a committed allowlist of official Chainlink feeds per chain. It is
 in **`src/config/chainlinkFeeds.ts`** in the Admin-page repo (`CHAINLINK_FEED_ALLOWLIST`, `allowedFeed()`).
 
@@ -81,9 +81,9 @@ Then do the following:
 (`config/oracle-feeds.json`), or to a feed used in production, needs a matching update of
 `src/config/chainlinkFeeds.ts` in Admin-page, reviewed by Jexi.
 
-***REMOVED******REMOVED*** Known limits (do not over-claim)
+## Known limits (do not over-claim)
 
-***REMOVED******REMOVED*** LVR-protection claims require the oracle overlay (I-07)
+## LVR-protection claims require the oracle overlay (I-07)
 
 The endogenous fee alone is **not** "LVR protection" in the sense of protection
 against external (CEX) prices, and must never be marketed as such:
@@ -116,7 +116,7 @@ against external (CEX) prices, and must never be marketed as such:
 - When the feed or sequencer is unusable, swaps never revert. They pay max(endogenous fee, fallbackFee) and the fallback reason is emitted.
 - Deviation above maxDeviation (reason 6, feed healthy), APUS-SUPADEX-023: a trade in the arbitrage direction pays max(endogenous, fallbackFee, base + surcharge capped at maxDeviation). Pushing past maxDeviation and returning therefore never costs less than a direct arbitrage. Choose alpha, deadband and maxDeviation knowing that base + alpha·(maxDeviation − deadband)·100/10,000 pips (capped at 100,000) is the fee arbitrageurs pay at and beyond maxDeviation.
 
-***REMOVED******REMOVED*** Sequencer-uptime feed availability (SDX-056, checked 2026-10-21 ~20:05 WAT)
+## Sequencer-uptime feed availability (SDX-056, checked 2026-10-21 ~20:05 WAT)
 Sources: Chainlink "L2 Sequencer Uptime Feeds" page <https://docs.chain.link/data-feeds/l2-sequencer-feeds> (page source: <https://github.com/smartcontractkit/documentation/blob/main/src/content/data-feeds/l2-sequencer-feeds.mdx>), the Data Feeds address pages <https://docs.chain.link/data-feeds/price-feeds/addresses?network=…>, and the reference-data-directory JSON the address pages are built from (URLs from the docs' `src/features/data/chains.ts`). The page says: *"Chainlink is no longer expanding L2 Sequencer Uptime Feeds to additional networks."* Supported networks listed: Arbitrum, Base, Celo, Mantle, MegaETH, Metis, OP, Scroll, Soneium, X Layer, zkSync (mainnets only).
 
 | Chain | Official uptime feed | Evidence |

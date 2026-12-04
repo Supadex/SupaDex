@@ -193,7 +193,7 @@ contract FeeGrowthWrapTest is Test {
         e.initialize(k, SQRT_1_1, abi.encode(uint256(100)));
         // smallest first deposit: 1001 shares, 1000 locked; attacker owns 1
         e.modifyLiquidity(k, IPoolManager.ModifyLiquidityParams(0, 0, 1001, bytes32("atk")), address(this));
-        // each donation adds ~2^255 / 1001: 2,010 of them pass 2^256 (checked math reverted at ~***REMOVED***2,003)
+        // each donation adds ~2^255 / 1001: 2,010 of them pass 2^256 (checked math reverted at ~#2,003)
         for (uint256 i; i < 2010; i++) {
             e.donate(k, INT128_MAX, INT128_MAX);
         }

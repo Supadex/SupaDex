@@ -1,4 +1,4 @@
-***REMOVED*** SupaDAO DEX White Paper: Unified Singleton Exchange Architecture
+# SupaDAO DEX White Paper: Unified Singleton Exchange Architecture
 
 White paper version: 1.0.0 | Publication date: 2026-10-15 | Document status: Under Technical Review
 
@@ -6,18 +6,18 @@ SupaDAO DEX is an independent decentralized exchange project. It must not be con
 
 ---
 
-***REMOVED******REMOVED*** Executive Summary
+## Executive Summary
 
 SupaDAO DEX is a decentralized exchange designed around a single coordinating contract and vault that manages multiple types of liquidity pools. Instead of deploying separate smart contracts for standard pairs, stablecoins, and concentrated positions, SupaDAO DEX organizes them inside one shared system.
 
-***REMOVED******REMOVED******REMOVED*** The Problem in Plain English
+### The Problem in Plain English
 In traditional decentralized exchanges, different trading models live in separate, disconnected systems. If you want to trade volatile pairs like ETH/USDC, you use one protocol. If you want to swap pegged tokens like USDC/USDT with low slippage, you must find an entirely different exchange. 
 
 This causes two major issues for users:
 1. **Capital is fragmented**: Liquidity is divided across different websites, causing higher slippage and worse prices.
 2. **Expensive token transfers**: Moving funds across separate multi-hop pools requires multiple on-chain ERC-20 transfers, driving up network gas fees.
 
-***REMOVED******REMOVED******REMOVED*** The SupaDAO Solution
+### The SupaDAO Solution
 SupaDAO DEX combines three proven automated market maker (AMM) curves into one shared settlement layer:
 1. **Concentrated Liquidity (CLAMM)**: Allows liquidity providers to focus funds in active price ranges, giving traders deeper liquidity and better prices for volatile pairs.
 2. **Discrete Price Bins (BinAMM)**: Groups liquidity into step-by-step price buckets, enabling zero-slippage trades within each price bin.
@@ -27,18 +27,18 @@ All three models share one central custody vault (`SupaVault`) and one routing m
 
 ---
 
-***REMOVED******REMOVED*** 1. Automated Market Makers Explained
+## 1. Automated Market Makers Explained
 
 Before diving into the architecture, it is helpful to understand how decentralized exchanges operate.
 
 An Automated Market Maker (AMM) is a smart contract on the blockchain that allows anyone to swap tokens without needing a traditional central order book or centralized broker. 
 
-***REMOVED******REMOVED******REMOVED*** How Liquidity Pools Work
+### How Liquidity Pools Work
 - Rather than matching buyers with sellers in real time, an AMM holds pools of token pairs (for example, ETH and USDC).
 - Anyone can become a **Liquidity Provider (LP)** by depositing tokens into the pool to facilitate trading.
 - In exchange for depositing their assets, liquidity providers earn a share of the trading fees paid whenever someone executes a swap.
 
-***REMOVED******REMOVED******REMOVED*** How Prices Are Determined
+### How Prices Are Determined
 The pool's pricing is governed by a mathematical formula (called an invariant). The most classic formula is constant-product:
 $$\text{Tokens}_A \cdot \text{Tokens}_B = k$$
 
@@ -46,7 +46,7 @@ When a trader deposits Token A to receive Token B, the supply of Token A in the 
 
 ---
 
-***REMOVED******REMOVED*** 2. Why Multiple Liquidity Models Matter
+## 2. Why Multiple Liquidity Models Matter
 
 No single mathematical formula works best for all crypto assets:
 - **Volatile pairs (like ETH/USDC)** change price rapidly. They benefit from concentrated liquidity where providers specify upper and lower price boundaries to maximize fee earnings.
@@ -57,7 +57,7 @@ By supporting all three models within one architecture, traders never need to ma
 
 ---
 
-***REMOVED******REMOVED*** 3. Architecture & Singleton Design
+## 3. Architecture & Singleton Design
 
 SupaDAO DEX organizes its contracts into clear, specialized responsibilities:
 
@@ -79,15 +79,15 @@ SupaDAO DEX organizes its contracts into clear, specialized responsibilities:
       +---> [ StableAMMEngine ]  (Amplified stable invariant)
 ```
 
-***REMOVED******REMOVED******REMOVED*** The Central Vault (`SupaVault`)
+### The Central Vault (`SupaVault`)
 The vault holds the physical ERC-20 tokens, tracks internal balances via the ERC-6909 standard, and manages transient flash accounting. By utilizing Ethereum's modern EIP-1153 transient storage, all intermediate token calculations during a multi-hop swap occur in temporary memory. Physical tokens are only transferred once at the very beginning and end of the transaction, dramatically reducing gas costs.
 
-***REMOVED******REMOVED******REMOVED*** The Pool Manager (`SupaPoolManager`)
+### The Pool Manager (`SupaPoolManager`)
 The pool manager is the coordinator. It manages pool creation, verifies caller permissions, dispatches calculations to the correct curve engine, and coordinates fee collection. Each pool is identified by a unique `PoolKey` containing the two tokens, fee tier, spacing, curve type, and any optional plugins.
 
 ---
 
-***REMOVED******REMOVED*** 4. How Swaps Work: Step by Step
+## 4. How Swaps Work: Step by Step
 
 1. **Quote & Slippage Check**: The trader specifies the input token, desired output token, and minimum acceptable output amount.
 2. **Vault Unlock Session**: The router initiates an unlock callback with `SupaVault`.
@@ -97,7 +97,7 @@ The pool manager is the coordinator. It manages pool creation, verifies caller p
 
 ---
 
-***REMOVED******REMOVED*** 5. Dynamic Fee Protection & Research
+## 5. Dynamic Fee Protection & Research
 
 When token prices move rapidly on centralized exchanges (such as Binance), automated trading bots attempt to trade against decentralized pools before the pool price adjusts. This dynamic is known in DeFi research as **Loss-Versus-Rebalancing (LVR)**.
 
@@ -107,7 +107,7 @@ SupaDAO DEX includes a production adaptive-fee plugin (`LVRShieldPlugin`). When 
 
 ---
 
-***REMOVED******REMOVED*** 6. Security Architecture & Safety Controls
+## 6. Security Architecture & Safety Controls
 
 SupaDAO DEX is built with multiple defense-in-depth security layers:
 - **Transient Zero-Delta Checks**: The vault guarantees that no transaction can complete if tokens are unaccounted for.
@@ -117,7 +117,7 @@ SupaDAO DEX is built with multiple defense-in-depth security layers:
 
 ---
 
-***REMOVED******REMOVED*** 7. Current Development & Deployment Status
+## 7. Current Development & Deployment Status
 
 - **Smart Contract Codebase**: Core contracts, three AMM engines, periphery router, and position NFTs are implemented and tested locally.
 - **Local Testing**: All suites pass on local Foundry and Anvil networks.
@@ -126,7 +126,7 @@ SupaDAO DEX is built with multiple defense-in-depth security layers:
 
 ---
 
-***REMOVED******REMOVED*** 8. Summary & Next Steps
+## 8. Summary & Next Steps
 
 SupaDAO DEX demonstrates how multiple automated market maker curves can coexist within a unified singleton exchange architecture. By centralizing custody and settlement while decentralizing mathematical curve execution, the platform delivers lower gas fees, improved price stability, and a simpler trading experience for everyone.
 

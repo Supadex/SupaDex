@@ -1,4 +1,4 @@
-***REMOVED*** SupaDAO DEX: Implementation Inventory
+# SupaDAO DEX: Implementation Inventory
 
 | Feature | Intended Behavior | Relevant Component | Relevant Tests | Status | Important Dependencies | Known Limitations | Documentation Implications |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

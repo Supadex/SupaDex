@@ -1,4 +1,4 @@
-***REMOVED***!/usr/bin/env python3
+#!/usr/bin/env python3
 """Storage-layout guard for upgradeable contracts (ADR-0010, Edith remediation-3 condition 11).
 
 Keeps the current `uint256[N] __gap` layout (no ERC-7201). It fails on any change that is not an append that
@@ -9,9 +9,9 @@ consumes the gap:
     so it shrinks by exactly the number of slots the appended variables take.
 
 Usage:
-  script/check-storage-layout.py check   [Contract ...]  ***REMOVED*** compare `forge inspect` against storage-layout/<C>.json
-  script/check-storage-layout.py snapshot [Contract ...]  ***REMOVED*** (re)write snapshots after a reviewed change
-  script/check-storage-layout.py self-test                ***REMOVED*** mutation tests of the checker itself
+  script/check-storage-layout.py check   [Contract ...]  # compare `forge inspect` against storage-layout/<C>.json
+  script/check-storage-layout.py snapshot [Contract ...]  # (re)write snapshots after a reviewed change
+  script/check-storage-layout.py self-test                # mutation tests of the checker itself
 """
 import json, re, subprocess, sys, copy, os
 
@@ -20,7 +20,7 @@ SNAP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stora
 
 
 def norm_type(t):
-    return re.sub(r"\)\d+", ")", t)  ***REMOVED*** strip AST ids, e.g. t_contract(ICircuitBreaker)1398
+    return re.sub(r"\)\d+", ")", t)  # strip AST ids, e.g. t_contract(ICircuitBreaker)1398
 
 
 def layout(contract):

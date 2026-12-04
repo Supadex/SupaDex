@@ -9,20 +9,20 @@ import {PoolErrors} from "../errors/PoolErrors.sol";
  */
 library TickMathLib {
     /**
-     * @dev The minimum tick that may be passed to ***REMOVED***getSqrtRatioAtTick.
+     * @dev The minimum tick that may be passed to #getSqrtRatioAtTick.
      */
     int24 internal constant MIN_TICK = -887272;
     /**
-     * @dev The maximum tick that may be passed to ***REMOVED***getSqrtRatioAtTick.
+     * @dev The maximum tick that may be passed to #getSqrtRatioAtTick.
      */
     int24 internal constant MAX_TICK = 887272;
 
     /**
-     * @dev The minimum value that can be returned from ***REMOVED***getSqrtRatioAtTick (4295128739).
+     * @dev The minimum value that can be returned from #getSqrtRatioAtTick (4295128739).
      */
     uint160 internal constant MIN_SQRT_RATIO = 4295128739;
     /**
-     * @dev The maximum value that can be returned from ***REMOVED***getSqrtRatioAtTick.
+     * @dev The maximum value that can be returned from #getSqrtRatioAtTick.
      */
     uint160 internal constant MAX_SQRT_RATIO = 1461446703485210103287273052203988822378723970342;
 

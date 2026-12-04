@@ -41,18 +41,18 @@ library NFTSVGLib {
             '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">',
             "<defs>",
             '<radialGradient id="gBg" cx="38%" cy="28%" r="78%">',
-            '<stop offset="0%" stop-color="***REMOVED***16181D"/>',
-            '<stop offset="55%" stop-color="***REMOVED***0C0D10"/>',
-            '<stop offset="100%" stop-color="***REMOVED***08090B"/>',
+            '<stop offset="0%" stop-color="#16181D"/>',
+            '<stop offset="55%" stop-color="#0C0D10"/>',
+            '<stop offset="100%" stop-color="#08090B"/>',
             "</radialGradient>",
             '<linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">',
-            '<stop offset="0%" stop-color="***REMOVED***E8EAED" stop-opacity="0.92"/>',
-            '<stop offset="100%" stop-color="***REMOVED***94A3B8" stop-opacity="0.35"/>',
+            '<stop offset="0%" stop-color="#E8EAED" stop-opacity="0.92"/>',
+            '<stop offset="100%" stop-color="#94A3B8" stop-opacity="0.35"/>',
             "</linearGradient>",
             '<filter id="glow"><feGaussianBlur stdDeviation="2.2" result="b"/>',
             '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
             "</defs>",
-            '<rect width="512" height="512" fill="url(***REMOVED***gBg)"/>',
+            '<rect width="512" height="512" fill="url(#gBg)"/>',
             // hairline frame
             '<rect x="18" y="18" width="476" height="476" rx="28" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>',
             '<rect x="28" y="28" width="456" height="456" rx="22" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>'
@@ -73,8 +73,8 @@ library NFTSVGLib {
             // core node
             '<circle cx="256" cy="236" r="6" fill="',
             accent,
-            '" filter="url(***REMOVED***glow)"/>',
-            '<circle cx="256" cy="236" r="2.5" fill="***REMOVED***F8FAFC"/>',
+            '" filter="url(#glow)"/>',
+            '<circle cx="256" cy="236" r="2.5" fill="#F8FAFC"/>',
             glyph
         );
     }
@@ -83,14 +83,14 @@ library NFTSVGLib {
         return string.concat(
             _svgBrand(p.tokenId),
             // pair
-            '<text x="256" y="400" text-anchor="middle" fill="***REMOVED***F8FAFC" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="28" font-weight="700">',
+            '<text x="256" y="400" text-anchor="middle" fill="#F8FAFC" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="28" font-weight="700">',
             _escape(p.symbol0),
             " / ",
             _escape(p.symbol1),
             "</text>",
             _svgBadges(p, accent),
             // footer ticks
-            '<text x="256" y="472" text-anchor="middle" fill="***REMOVED***475569" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">',
+            '<text x="256" y="472" text-anchor="middle" fill="#475569" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">',
             _tickLabel(p.tickLower, p.tickUpper, p.curveType),
             "</text>",
             "</svg>"
@@ -100,9 +100,9 @@ library NFTSVGLib {
     function _svgBrand(uint256 tokenId) private pure returns (string memory) {
         return string.concat(
             // brand + meta
-            '<text x="44" y="64" fill="***REMOVED***F8FAFC" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" font-weight="700" letter-spacing="2">SUPADEX</text>',
-            '<text x="44" y="86" fill="***REMOVED***64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">POSITION LATTICE</text>',
-            '<text x="468" y="64" text-anchor="end" fill="***REMOVED***94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">***REMOVED***',
+            '<text x="44" y="64" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" font-weight="700" letter-spacing="2">SUPADEX</text>',
+            '<text x="44" y="86" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">POSITION LATTICE</text>',
+            '<text x="468" y="64" text-anchor="end" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">#',
             tokenId.toString(),
             "</text>"
         );
@@ -118,18 +118,18 @@ library NFTSVGLib {
             p.curveLabel,
             "</text>",
             '<rect x="240" y="420" width="72" height="28" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)"/>',
-            '<text x="276" y="439" text-anchor="middle" fill="***REMOVED***CBD5E1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="600">',
+            '<text x="276" y="439" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="600">',
             p.feeLabel,
             "</text>",
             '<rect x="324" y="420" width="70" height="28" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)"/>',
-            '<text x="359" y="439" text-anchor="middle" fill="***REMOVED***94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">LP NFT</text>'
+            '<text x="359" y="439" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">LP NFT</text>'
         );
     }
 
     function _accentForCurve(uint8 curveType) private pure returns (string memory) {
-        if (curveType == 1) return "***REMOVED***FBBF24"; // BinAMM amber
-        if (curveType == 2) return "***REMOVED***94A3B8"; // Stable titanium
-        return "***REMOVED***34D399"; // CLAMM sage
+        if (curveType == 1) return "#FBBF24"; // BinAMM amber
+        if (curveType == 2) return "#94A3B8"; // Stable titanium
+        return "#34D399"; // CLAMM sage
     }
 
     function _curveGlyph(uint8 curveType, string memory accent) private pure returns (string memory) {
@@ -205,8 +205,8 @@ library NFTSVGLib {
         uint256 gap = circ - dash;
         uint256 rot = startDeg;
         return string.concat(
-            '<circle cx="256" cy="236" r="128" stroke="url(***REMOVED***gRing)" stroke-width="3.5" ',
-            'stroke-linecap="round" fill="none" filter="url(***REMOVED***glow)" ',
+            '<circle cx="256" cy="236" r="128" stroke="url(#gRing)" stroke-width="3.5" ',
+            'stroke-linecap="round" fill="none" filter="url(#glow)" ',
             'stroke-dasharray="',
             dash.toString(),
             " ",
@@ -247,7 +247,7 @@ library NFTSVGLib {
                 y.toString(),
                 '" r="',
                 r.toString(),
-                '" fill="***REMOVED***E2E8F0" fill-opacity="0.',
+                '" fill="#E2E8F0" fill-opacity="0.',
                 op.toString(),
                 '"/>'
             );

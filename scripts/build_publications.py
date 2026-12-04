@@ -1,4 +1,4 @@
-***REMOVED***!/usr/bin/env python3
+#!/usr/bin/env python3
 """Build the versioned SupaDAO DEX PDF publication set with official SupaDAO branding."""
 
 from __future__ import annotations
@@ -25,19 +25,19 @@ LANDING = ROOT.parent / "landing" / "public" / "documents"
 LOGO_IMG = ROOT.parent / "landing" / "public" / "assets" / "images" / "supadao-logo.png"
 WORDMARK_IMG = ROOT.parent / "landing" / "public" / "assets" / "images" / "supadao-wordmark.png"
 
-***REMOVED*** SupaDAO Official Brand Color Palette
-BG = colors.HexColor("***REMOVED***08090B")         ***REMOVED*** Obsidian Dark Base
-SURFACE = colors.HexColor("***REMOVED***111317")    ***REMOVED*** Graphite Slate Surface
-SURFACE_CARD = colors.HexColor("***REMOVED***161A22") ***REMOVED*** Elevated Card Surface
-INK = colors.HexColor("***REMOVED***F3F4F6")        ***REMOVED*** Pure Crisp White Text
-MUTED = colors.HexColor("***REMOVED***9CA3AF")      ***REMOVED*** Subtle Secondary Gray
-PURPLE = colors.HexColor("***REMOVED***A855F7")     ***REMOVED*** SupaDAO Electric Purple Accent
-PURPLE_LIGHT = colors.HexColor("***REMOVED***C084FC")
-LIME = colors.HexColor("***REMOVED***22C55E")       ***REMOVED*** SupaDAO Emerald/Lime Brand Accent
-LIME_GLOW = colors.HexColor("***REMOVED***4ADE80")
-LINE = colors.HexColor("***REMOVED***1F242D")       ***REMOVED*** Hairline Border
-LINE_ACTIVE = colors.HexColor("***REMOVED***374151")
-WARN = colors.HexColor("***REMOVED***FBBF24")       ***REMOVED*** Amber Warning
+# SupaDAO Official Brand Color Palette
+BG = colors.HexColor("#08090B")         # Obsidian Dark Base
+SURFACE = colors.HexColor("#111317")    # Graphite Slate Surface
+SURFACE_CARD = colors.HexColor("#161A22") # Elevated Card Surface
+INK = colors.HexColor("#F3F4F6")        # Pure Crisp White Text
+MUTED = colors.HexColor("#9CA3AF")      # Subtle Secondary Gray
+PURPLE = colors.HexColor("#A855F7")     # SupaDAO Electric Purple Accent
+PURPLE_LIGHT = colors.HexColor("#C084FC")
+LIME = colors.HexColor("#22C55E")       # SupaDAO Emerald/Lime Brand Accent
+LIME_GLOW = colors.HexColor("#4ADE80")
+LINE = colors.HexColor("#1F242D")       # Hairline Border
+LINE_ACTIVE = colors.HexColor("#374151")
+WARN = colors.HexColor("#FBBF24")       # Amber Warning
 
 FONT = "Helvetica"
 FONT_BOLD = "Helvetica-Bold"
@@ -64,13 +64,13 @@ class ArchitecturePlate(Flowable):
 
     def draw(self):
         c = self.canv
-        ***REMOVED*** Main plate card
+        # Main plate card
         c.setFillColor(SURFACE)
         c.setStrokeColor(LINE_ACTIVE)
         c.roundRect(0, 0, self.width, self.height, 4*mm, fill=1, stroke=1)
 
-        ***REMOVED*** Subtle gradient grid lines
-        c.setStrokeColor(colors.HexColor("***REMOVED***1A202C"))
+        # Subtle gradient grid lines
+        c.setStrokeColor(colors.HexColor("#1A202C"))
         c.setLineWidth(0.4)
         for i in range(1, 5):
             c.line(0, i * 15 * mm, self.width, i * 15 * mm)
@@ -88,7 +88,7 @@ class ArchitecturePlate(Flowable):
             c.setFillColor(SURFACE_CARD)
             c.setStrokeColor(LINE_ACTIVE)
             c.roundRect(x, y, w, h, 2*mm, fill=1, stroke=1)
-            ***REMOVED*** Accent header pip
+            # Accent header pip
             c.setFillColor(accent)
             c.rect(x + 2*mm, y + h - 5.5*mm, 2*mm, 2*mm, fill=1, stroke=0)
             c.setFont(FONT_BOLD, 7)
@@ -97,7 +97,7 @@ class ArchitecturePlate(Flowable):
             c.setFont(FONT, 5.8)
             c.drawString(x + 2.5*mm, y + 3.8*mm, sub)
 
-        ***REMOVED*** Connecting architectural circuit lines
+        # Connecting architectural circuit lines
         c.setStrokeColor(PURPLE)
         c.setLineWidth(0.8)
         c.line(83*mm, 54*mm, 83*mm, 49*mm)
@@ -148,13 +148,13 @@ def parse_markdown(text, s):
             in_code = not in_code; continue
         if in_code: code.append(line); continue
         if not line: flush_para(); continue
-        if line.startswith("***REMOVED*** "):
+        if line.startswith("# "):
             flush_para(); story.append(PageBreak()); story.append(Paragraph(esc(line[2:]), s["H1x"])); continue
-        if line.startswith("***REMOVED******REMOVED*** "):
+        if line.startswith("## "):
             flush_para(); story.append(Paragraph(esc(line[3:]), s["H1x"])); continue
-        if line.startswith("***REMOVED******REMOVED******REMOVED*** "):
+        if line.startswith("### "):
             flush_para(); story.append(Paragraph(esc(line[4:]), s["H2x"])); continue
-        if line.startswith("***REMOVED******REMOVED******REMOVED******REMOVED*** "):
+        if line.startswith("#### "):
             flush_para(); story.append(Paragraph(esc(line[5:]), s["H3x"])); continue
         if line.startswith("> "):
             flush_para(); story.append(Paragraph(esc(line[2:]), s["Callout"])); continue
@@ -177,23 +177,23 @@ class SupaDoc(BaseDocTemplate):
 
     def decorate(self, c, doc):
         c.saveState()
-        ***REMOVED*** Dark Obsidian background
+        # Dark Obsidian background
         c.setFillColor(BG)
         c.rect(0, 0, A4[0], A4[1], fill=1, stroke=0)
 
-        ***REMOVED*** Subtle brand accent border stripe at the very top of each page
+        # Subtle brand accent border stripe at the very top of each page
         c.setFillColor(PURPLE)
         c.rect(0, A4[1] - 2*mm, A4[0] * 0.45, 2*mm, fill=1, stroke=0)
         c.setFillColor(LIME)
         c.rect(A4[0] * 0.45, A4[1] - 2*mm, A4[0] * 0.55, 2*mm, fill=1, stroke=0)
 
         if doc.page > 1:
-            ***REMOVED*** Header
+            # Header
             c.setStrokeColor(LINE)
             c.setLineWidth(0.6)
             c.line(20*mm, A4[1]-14*mm, A4[0]-20*mm, A4[1]-14*mm)
             
-            ***REMOVED*** Mini brand logo icon in header
+            # Mini brand logo icon in header
             if LOGO_IMG.exists():
                 c.drawImage(str(LOGO_IMG), 20*mm, A4[1]-12.5*mm, width=5*mm, height=5*mm, mask='auto')
                 c.setFillColor(PURPLE_LIGHT)
@@ -207,7 +207,7 @@ class SupaDoc(BaseDocTemplate):
                 c.setFont(FONT, 7)
                 c.drawString(20*mm, A4[1]-10*mm, self.doc_title.upper())
 
-            ***REMOVED*** Footer
+            # Footer
             c.setStrokeColor(LINE)
             c.setLineWidth(0.6)
             c.line(20*mm, 15*mm, A4[0]-20*mm, 15*mm)
@@ -216,7 +216,7 @@ class SupaDoc(BaseDocTemplate):
             c.setFont(FONT, 6.5)
             c.drawString(20*mm, 10.5*mm, "SUPADAO DEX RESEARCH  ·  EVIDENCE-DERIVED SPECIFICATION")
 
-            ***REMOVED*** Page numbering pill
+            # Page numbering pill
             c.setFillColor(SURFACE_CARD)
             c.roundRect(A4[0]-35*mm, 8.5*mm, 15*mm, 5.5*mm, 1.5*mm, fill=1, stroke=0)
             c.setFillColor(LIME_GLOW)
@@ -229,7 +229,7 @@ class SupaDoc(BaseDocTemplate):
 def cover(title, subtitle, s):
     story = [Spacer(1, 14*mm)]
 
-    ***REMOVED*** Header with official SupaDAO Logo and Wordmark
+    # Header with official SupaDAO Logo and Wordmark
     if LOGO_IMG.exists():
         story.append(Image(str(LOGO_IMG), width=18*mm, height=18*mm))
         story.append(Spacer(1, 4*mm))
@@ -265,9 +265,9 @@ def main():
     s = styles()
     for source, filename, title, subtitle in PUBLICATIONS:
         markdown = (ROOT / source).read_text(encoding="utf-8")
-        markdown = re.sub(r"^***REMOVED*** .+?\n", "", markdown, count=1)
+        markdown = re.sub(r"^# .+?\n", "", markdown, count=1)
         story = cover(title, subtitle, s)
-        headings = re.findall(r"^***REMOVED******REMOVED***?\s+(.+)$", markdown, flags=re.M)
+        headings = re.findall(r"^##?\s+(.+)$", markdown, flags=re.M)
         story.append(Paragraph("<br/>".join(f"<font color='{LIME.hexval()}'>{i+1:02d}</font>  {esc(h)}" for i, h in enumerate(headings[:18])), s["Bodyx"]))
         story.append(PageBreak())
         story.extend(parse_markdown(markdown, s))
