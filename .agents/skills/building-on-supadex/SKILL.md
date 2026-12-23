@@ -3,17 +3,17 @@ name: building-on-supadex
 description: Complete developer guide and integration SDK for external protocols, hook developers, arbitrageurs, and liquidity managers building on SupaDex AMM.
 ---
 
-***REMOVED*** Building on SupaDex AMM: Developer & Integrator Skill
+# Building on SupaDex AMM: Developer & Integrator Skill
 
 This skill provides comprehensive instructions, code patterns, and technical guidelines for smart contract developers, quantitative traders, hook creators, and protocols building on or integrating with **SupaDex AMM**.
 
 ---
 
-***REMOVED******REMOVED*** 1. Core Architecture Overview
+## 1. Core Architecture Overview
 
 SupaDex is a singleton, multi-curve, flash-accounting AMM engine executing with ERC-6909 vault claims and pluggable hook architecture.
 
-***REMOVED******REMOVED******REMOVED*** Key Components
+### Key Components
 - **`SupaVault`**: Central custody vault implementing physical ERC-20 token reserves, ERC-6909 internal claims, and flash-accounting lock/unlock execution.
 - **`SupaPoolManager`**: Core singleton pool manager coordinating multi-curve execution, dynamic fees, and plugin dispatch.
 - **`ICurveEngine`**: Pluggable AMM math engines:
@@ -26,9 +26,9 @@ SupaDex is a singleton, multi-curve, flash-accounting AMM engine executing with 
 
 ---
 
-***REMOVED******REMOVED*** 2. Integration Archetypes
+## 2. Integration Archetypes
 
-***REMOVED******REMOVED******REMOVED*** Archetype A: Swapping via SupaRouter
+### Archetype A: Swapping via SupaRouter
 To execute swaps through contracts, approve tokens to `SupaRouter` and call `exactInputSingle` or `exactInput`:
 
 ```solidity
@@ -68,7 +68,7 @@ contract SwapperExample {
 
 ---
 
-***REMOVED******REMOVED******REMOVED*** Archetype B: Direct Vault Flash Accounting (`unlockCallback`)
+### Archetype B: Direct Vault Flash Accounting (`unlockCallback`)
 For arbitrage, flash swaps, or multi-pool rebalancing, call `vault.unlock()` directly:
 
 ```solidity
@@ -107,7 +107,7 @@ contract FlashArbitrageur is IUnlockCallback {
 
 ---
 
-***REMOVED******REMOVED******REMOVED*** Archetype C: Writing Custom Plugins & Hooks
+### Archetype C: Writing Custom Plugins & Hooks
 Extend `BaseHook` to inject custom logic before/after pool initializations, liquidity modifications, swaps, or donations:
 
 ```solidity
@@ -150,7 +150,7 @@ contract CustomVolumeIncentiveHook is BaseHook {
 
 ---
 
-***REMOVED******REMOVED******REMOVED*** Archetype D: Liquidity Provision via SupaPositionManager
+### Archetype D: Liquidity Provision via SupaPositionManager
 Manage concentrated or multi-curve positions via ERC-721 tokens:
 
 ```solidity
@@ -191,7 +191,7 @@ contract LiquidityProviderExample {
 
 ---
 
-***REMOVED******REMOVED*** 3. Best Practices & Safety Guidelines
+## 3. Best Practices & Safety Guidelines
 1. **Flash Accounting Delta Zeroing**: Whenever calling `vault.unlock()`, every touched currency must have exactly zero net transient delta by the time the callback returns (`vault.settle()` for debits, `vault.take()` for credits).
 2. **Curve Engine Compatibility**:
    - `CLAMM`: Ensure `tickLower < tickUpper` and ticks are exact multiples of `tickSpacing`.

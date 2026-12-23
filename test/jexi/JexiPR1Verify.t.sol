@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.26;
 
-// Jexi - PR ***REMOVED***1 (6dc40ec) verification tests. LOCAL ONLY. Reuses the production-like wiring of
+// Jexi - PR #1 (6dc40ec) verification tests. LOCAL ONLY. Reuses the production-like wiring of
 // JexiSupaDexTest (proxy vault, timelock owner, circuit breaker, whitelist with real plugins).
 //
 // Ported into the repo by remediation-2 (Jexi 018). Port changes (each marked "PORT:"):

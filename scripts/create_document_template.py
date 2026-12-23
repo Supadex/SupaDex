@@ -1,4 +1,4 @@
-***REMOVED***!/usr/bin/env python3
+#!/usr/bin/env python3
 """Create the retained SupaDAO technical-publication DOCX template."""
 
 from pathlib import Path

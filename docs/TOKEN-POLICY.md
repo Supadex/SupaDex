@@ -1,23 +1,23 @@
-***REMOVED*** SupaDEX Token Policy — Unsupported Token Behaviours (I-03)
+# SupaDEX Token Policy — Unsupported Token Behaviours (I-03)
 
 > **Status:** policy document, 2026-11-26 (audit closure, informational finding I-03).
 > SupaDEX has **no on-chain token allowlist and no on-chain guard** against the
 > behaviours below. This policy is the guard: pools must only be created for
 > tokens that satisfy it, and the frontends must enforce it (see §4).
 
-***REMOVED******REMOVED*** 1. Scope
+## 1. Scope
 
 This policy covers every token that can be pooled in SupaDEX (CLAMM, BIN and
 StableSwap curves) and every token that can be settled through `SupaVault`
 (`contract/core/SupaVault.sol`). It does **not** cover tokens held only as
 ERC-6909 vault claims, which inherit the same restrictions through settlement.
 
-***REMOVED******REMOVED*** 2. Unsupported token behaviours
+## 2. Unsupported token behaviours
 
 The following token behaviours are **unsupported**. A pool containing such a
 token must not be created, and the frontends must not list it.
 
-| ***REMOVED*** | Behaviour | Examples | Why it breaks SupaDEX |
+| # | Behaviour | Examples | Why it breaks SupaDEX |
 |---|---|---|---|
 | 1 | **Rebasing supply** (balance of an address changes without a transfer) | stETH-style rebasing tokens, Ampleforth-style supply adjustments | Vault accounting (`reservesOf`) is recorded at settlement time and never re-read; a rebase desynchronises recorded reserves from the real balance (see §3). |
 | 2 | **Fee-on-transfer (FOT)** (recipient receives less than the sent amount) | Deflationary / tax tokens | Settlement credits only what arrived (fail-closed), so deposits short-pay; swaps and liquidity adds that assume the nominal amount revert or mis-settle. |
@@ -29,9 +29,9 @@ Plain ERC-20 tokens with fixed (or only mint/burn-governed) supply, no transfer
 tax, no rebasing and no transfer callbacks **are** supported. Native ETH (as
 `Currency` native) is supported through the `msg.value` settlement path.
 
-***REMOVED******REMOVED*** 3. What happens on-chain today (no guard — read this before pooling a token)
+## 3. What happens on-chain today (no guard — read this before pooling a token)
 
-***REMOVED******REMOVED******REMOVED*** 3.1 Fee-on-transfer: deposits fail closed
+### 3.1 Fee-on-transfer: deposits fail closed
 
 `SupaVault.settle` (`SupaVault.sol:232-253`, comment at line 241 — "Credit exactly what arrived since
 `sync`") credits `balanceOfSelf() - syncedBalance`, i.e. only the tokens that
@@ -41,7 +41,7 @@ pays the shortfall. This is fail-closed for the depositor, but swaps / adds
 priced on the nominal amount will revert or settle short — **do not rely on
 this behaviour; do not pool FOT tokens.**
 
-***REMOVED******REMOVED******REMOVED*** 3.2 Rebasing: losses are socialised, gains become protocol surplus
+### 3.2 Rebasing: losses are socialised, gains become protocol surplus
 
 - **Negative rebase** (balances shrink): `reservesOf[currency]` is not reduced,
   so recorded reserves exceed the vault's real balance. The shortfall is borne
@@ -54,7 +54,7 @@ this behaviour; do not pool FOT tokens.**
   `SupaVault.sweepSurplus` (`SupaVault.sol:168-180`), and the surplus policy
   (ADR-0002) assigns donations / positive rebases to the protocol.
 
-***REMOVED******REMOVED******REMOVED*** 3.3 Transfer callbacks
+### 3.3 Transfer callbacks
 
 Nothing in `SupaVault.settle` / `take` or the periphery (`PeripheryPayments`)
 defends against a token that calls back into the caller during transfer.
@@ -62,7 +62,7 @@ Callback tokens are unsupported; a malicious or buggy callback can re-enter
 settlement flows. The vault's unlock re-entrancy guard
 (`TransientStorageLib`) protects the unlock itself, not arbitrary token hooks.
 
-***REMOVED******REMOVED*** 4. Frontend token allowlist (follow-up — NOT implemented here)
+## 4. Frontend token allowlist (follow-up — NOT implemented here)
 
 The SupaDEX frontends (`Supadex/supaswap` and `Supadex/Admin-page`) are
 outside this repository and out of scope for this change. The following is a
@@ -83,7 +83,7 @@ outside this repository and out of scope for this change. The following is a
    only pools for reviewed tokens should be created (see
    `docs/runbooks/GOVERNANCE.md`).
 
-***REMOVED******REMOVED*** 5. References
+## 5. References
 
 - Internal pre-audit 2026-11-26, finding I-03 (`SupaVault.sol:207-241`).
 - `ARCHITECTURE.md` status box: "Rebasing/fee-on-transfer tokens remain

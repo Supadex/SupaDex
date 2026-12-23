@@ -1,4 +1,4 @@
-***REMOVED*** Runbook: governance roles, delays, cancellation (ADR-0010)
+# Runbook: governance roles, delays, cancellation (ADR-0010)
 
 Status: draft for review. PRODUCTION READINESS NOT ESTABLISHED.
 
@@ -10,12 +10,12 @@ Status: draft for review. PRODUCTION READINESS NOT ESTABLISHED.
 - **Delay-floor allowlist (ADR-0010, remediation-4):** the test-chain list is the shared `contract/libraries/ChainIds.sol` (`isLocal` = 31337 only; `isTestnet` = Sepolia, Holesky, Hoodi, Base Sepolia, Arbitrum Sepolia, OP Sepolia, Polygon Amoy, BNB testnet). `SupaTimelock.isTestChain` and `DeployEnvironment.classify` both read it; `test/unit/ChainIds.t.sol` asserts they agree. Monad testnet 10143 and geth-dev 1337 are not on it, so they get the 48 h floor and deploys there are blocked.
 - **BIN curve:** it is paused at genesis on value-bearing networks (`CircuitBreaker.pauseCurve(1)`) and the verifier checks this. Unpausing is a timelocked op that requires Jexi's sign-off and an external audit.
 
-***REMOVED******REMOVED*** Plugin whitelist policy: delta-returning plugins (APUS-SUPADEX-024)
+## Plugin whitelist policy: delta-returning plugins (APUS-SUPADEX-024)
 - `setPluginCanReturnDelta(plugin, true)` lets a plugin reduce an LP's removal credit (a principal haircut) or confiscate unvested fees.
 - Since remediation-3, the PoolManager redistributes the retained principal like confiscated fees. It is donated to in-range LPs, or booked as protocol fees when the pool has no active liquidity. It is never stranded in `reservesOf`. The plugin itself receives nothing.
 - Whitelisting a principal-haircutting plugin is still a governance decision that changes LP economics. It needs its own security review. The shipped LVR plugin may not return deltas; AntiJIT returns fee deltas only.
 
-***REMOVED******REMOVED*** Stable pools at launch: canonical pools created by the team (ADR-0007, Edith R3.4-1)
+## Stable pools at launch: canonical pools created by the team (ADR-0007, Edith R3.4-1)
 - Pool keys are unique per (pair, fee, plugin), so the first creator of a key fixes its initial A (within the governance range [minA, maxA]). A griefer could create the canonical USDC/USDT key with a poor A. The impact is efficiency only (no principal at risk), but it degrades the default route.
 - **Launch procedure:** before (or in the same window as) any public announcement on a network, the team creates every canonical stable pool (each near-1:1 pair × each fee tier the UI lists) through the reviewed deploy flow with the reviewed A, and records the pool ids in the deployment record. The UI's default stable route points only at these recorded pool ids.
 - If a key was front-run with a poor A: governance ramps it via the timelock (≤ 10× per ramp, ≥ 1 day per ramp, guardian may stop a ramp), or the UI routes to another fee tier. Do not delist silently; show the pool's A.

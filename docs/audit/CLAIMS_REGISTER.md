@@ -1,4 +1,4 @@
-***REMOVED*** SupaDAO DEX: Claims Verification Register
+# SupaDAO DEX: Claims Verification Register
 
 | Claim | Claim Category | Supporting Source | Relevant Location | Relevant Test | Verification Status | Permitted Public Wording | Prohibited or Unsupported Wording |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

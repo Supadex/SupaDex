@@ -1,11 +1,11 @@
-***REMOVED*** SupaDEX Governance Powers — What the Timelock Can Do (I-05)
+# SupaDEX Governance Powers — What the Timelock Can Do (I-05)
 
 > **Status:** user-facing disclosure, 2026-11-26 (audit closure, informational
 > finding I-05). This document publishes the powers governance holds over
 > SupaDEX so users can assess them before depositing. It describes powers that
 > exist in the code today; it does not grant or remove any power.
 
-***REMOVED******REMOVED*** 1. Who holds these powers
+## 1. Who holds these powers
 
 All powers below are held by the **SupaTimelock** (`contract/governance/SupaTimelock.sol`),
 the governance timelock contract. The timelock is the `owner` of `SupaVault`,
@@ -14,9 +14,9 @@ plugins. The deployer holds **no** role after handover (`script/DeploySupaDex.s.
 `_handOff`). Role separation (proposer / executor / canceller / guardian /
 operator) is defined in ADR-0010; see `docs/runbooks/GOVERNANCE.md`.
 
-***REMOVED******REMOVED*** 2. The powers
+## 2. The powers
 
-***REMOVED******REMOVED******REMOVED*** 2.1 Upgrade the vault (full custody power)
+### 2.1 Upgrade the vault (full custody power)
 
 - **What:** the timelock can UUPS-upgrade `SupaVault` to a new implementation.
   `SupaVault._authorizeUpgrade` (`contract/core/SupaVault.sol:151`) is
@@ -29,7 +29,7 @@ operator) is defined in ADR-0010; see `docs/runbooks/GOVERNANCE.md`.
   engines — those are immutable and non-upgradeable; changing them requires a
   redeploy and liquidity migration.
 
-***REMOVED******REMOVED******REMOVED*** 2.2 Delist a plugin (can halt swaps on affected pools)
+### 2.2 Delist a plugin (can halt swaps on affected pools)
 
 - **What:** the timelock (as owner of `PluginWhitelist`) can remove a plugin
   from the allowlist via `PluginWhitelist.setPluginWhitelisted(plugin, false)`
@@ -43,7 +43,7 @@ operator) is defined in ADR-0010; see `docs/runbooks/GOVERNANCE.md`.
   mitigated or safe"). Fee collection and ERC-6909 claim withdrawals are not
   blocked by a plugin delisting.
 
-***REMOVED******REMOVED******REMOVED*** 2.3 Unset / replace the circuit breaker (remove the emergency brake)
+### 2.3 Unset / replace the circuit breaker (remove the emergency brake)
 
 - **What:** the timelock can call `setCircuitBreaker` with any address —
   including `address(0)` — on both `SupaPoolManager`
@@ -58,7 +58,7 @@ operator) is defined in ADR-0010; see `docs/runbooks/GOVERNANCE.md`.
   authorise / de-authorise pool managers on the vault
   (`SupaVault.setPoolManager`, `SupaVault.sol:158`).
 
-***REMOVED******REMOVED*** 3. Mitigation: the 48-hour delay floor
+## 3. Mitigation: the 48-hour delay floor
 
 Every power above is exercised **through the timelock**, not directly:
 
@@ -76,7 +76,7 @@ Every power above is exercised **through the timelock**, not directly:
   monitor the timelock queue have that window to exit. There is no instant
   governance action on value-bearing chains.
 
-***REMOVED******REMOVED*** 4. What users should do
+## 4. What users should do
 
 - Before depositing material funds, check the timelock queue for pending
   operations affecting the vault, the pool manager, the plugin whitelist or
@@ -87,7 +87,7 @@ Every power above is exercised **through the timelock**, not directly:
 - Do not assume the 48-hour window protects you if you do not monitor it:
   the delay is a transparency mechanism, not an approval by users.
 
-***REMOVED******REMOVED*** 5. References
+## 5. References
 
 - Internal pre-audit 2026-11-26, finding I-05 (cited there as
   `SupaVault.sol:127`, `SupaPoolManager.sol:97-107,397` at base `06c1c0c`;

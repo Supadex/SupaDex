@@ -1,11 +1,11 @@
-***REMOVED*** Halmos formal verification — SupaDEX
+# Halmos formal verification — SupaDEX
 
 Formal properties in `test/formal/` are verified with [Halmos](https://github.com/a16z/halmos)
 and run in CI as the `halmos` job in `.github/workflows/test.yml`. This document
 records what is proven, how it is run, the harness fixes that were required to
 make the proofs meaningful, and what Halmos cannot express.
 
-***REMOVED******REMOVED*** Toolchain (pinned)
+## Toolchain (pinned)
 
 | Tool | Version | Where pinned |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Halmos is **not** run through `forge test`: `forge test` never executes
 The CI job invokes the `halmos` binary directly and fails the job on any
 non-zero exit.
 
-***REMOVED******REMOVED*** How it runs
+## How it runs
 
 ```sh
 FOUNDRY_PROFILE=halmos forge build --ast --extra-output storageLayout metadata
@@ -35,7 +35,7 @@ timeout 25m halmos --function check_ --solver z3 --loop 2 --solver-timeout-asser
   if the Foundry or Halmos install fails, or any property fails, errors, or
   times out, the job fails.
 
-***REMOVED******REMOVED*** Why there is a `[profile.halmos]` in foundry.toml
+## Why there is a `[profile.halmos]` in foundry.toml
 
 Foundry 1.10 dynamically links `new` deployments inside test contracts through
 `vm.deployCode` by default ("dynamic test linking"). Halmos 0.3.3 does not
@@ -52,7 +52,7 @@ no effect on 26 Nov 2026), so a dedicated profile is the only declarative route.
 Default / `ci` / `dev` / `legacy` compilation is unchanged; the `[invariant]`
 and `[profile.ci.invariant]` sections are untouched.
 
-***REMOVED******REMOVED*** Properties proven
+## Properties proven
 
 | Function | File | Property | Bounds / assumptions |
 | --- | --- | --- | --- |
@@ -118,13 +118,13 @@ model is detected (see "CREATE addresses" below), because every extra storage
 slot inflates each solver query. The forge mirror keeps the full setup (it
 measures the exact cap on the control pool).
 
-***REMOVED******REMOVED*** Harness fixes (T-5) — why the original properties did not prove their claims
+## Harness fixes (T-5) — why the original properties did not prove their claims
 
 Two of the six properties had harness flaws of the same class, and one
 property could not be expressed with a Halmos-supported cheatcode. Only the
 test harnesses were fixed; **no contract code was changed** to make a proof pass.
 
-***REMOVED******REMOVED******REMOVED*** 1. The callback flaw — `TransientDeltaSolvency` (and `VaultSolvencyProof`)
+### 1. The callback flaw — `TransientDeltaSolvency` (and `VaultSolvencyProof`)
 
 `SupaVault.unlock` calls back into `msg.sender` — the unlock *caller* — via
 `IUnlockCallback(msg.sender).unlockCallback(data)`. The original properties
@@ -148,7 +148,7 @@ The same class of flaw existed in `VaultSolvencyProof.mintClaims`: its
 minter — so the minter's `-amount` and the vault's `+amount` never cancelled
 and `unlock` always reverted `CurrencyNotSettled` for any `amount > 0`.
 
-***REMOVED******REMOVED******REMOVED*** 2. The unbacked mint — `VaultSolvencyProof`
+### 2. The unbacked mint — `VaultSolvencyProof`
 
 Even with the account fixed, the original mint could never succeed: the
 `efba73c` `_enforceClaimBacking` check (`claimSupplyOf <= reservesOf`,
@@ -160,7 +160,7 @@ minter `-amount`), net delta zero, supply == reserves — using a minimal local
 `uint128(type(int128).max)` per the vault's `int128` per-call bounds, and the
 minter is funded with that maximum in `setUp`.
 
-***REMOVED******REMOVED******REMOVED*** 3. `vm.expectRevert` is not implemented in Halmos 0.3.3
+### 3. `vm.expectRevert` is not implemented in Halmos 0.3.3
 
 Halmos 0.3.3 has no handler for any `vm.expectRevert` overload (verified in
 the installed source and by observation: `Unsupported cheat code: expectRevert()`).
@@ -185,7 +185,7 @@ expected data — forge supports it — and the deliberate divergence is documen
 here. The mirrors exist so `forge test` also exercises the routing; they are
 not the proof.
 
-***REMOVED******REMOVED*** Halmos 0.3.3 limitations observed
+## Halmos 0.3.3 limitations observed
 
 - `vm.expectRevert` (all overloads): not implemented — see §3 above.
 - `vm.deployCode` / `vm.getCode`: `deployCode` not implemented; `getCode` is
@@ -219,7 +219,7 @@ not the proof.
   27 Nov 2026). The `forge` binary must also be on `PATH` (`FileNotFoundError:
   'forge'` otherwise).
 
-***REMOVED******REMOVED*** Assumptions, bounds, and what is NOT covered
+## Assumptions, bounds, and what is NOT covered
 
 - **Loop bound:** `--loop 2`. Properties that need more than 2 loop iterations
   per path are out of scope for this job; none of the six properties above
@@ -244,7 +244,7 @@ not the proof.
   If the vault's revert changes, this property fails loudly rather than
   passing vacuously.
 
-***REMOVED******REMOVED*** Local verification
+## Local verification
 
 The full-repo via_ir + AST build does not fit the shared 6–8 GB development
 VM (solc is OOM-killed, signal 9, at ~3.4 GB during the full-tree build when

@@ -1,4 +1,4 @@
-***REMOVED*** SupaDAO DEX User Guide: Trading, Liquidity & Claims
+# SupaDAO DEX User Guide: Trading, Liquidity & Claims
 
 Version: 1.0.0 | Date: 2026-10-15 | Document Status: Under Technical Review
 
@@ -6,7 +6,7 @@ Welcome to SupaDAO DEX. This guide explains how to swap tokens, provide liquidit
 
 ---
 
-***REMOVED******REMOVED*** 1. What is SupaDAO DEX?
+## 1. What is SupaDAO DEX?
 
 SupaDAO DEX is a decentralized exchange that lets you swap cryptocurrencies directly from your wallet without depositing funds into a centralized company. 
 
@@ -19,7 +19,7 @@ Because all pools live in one vault, you always get the best available price and
 
 ---
 
-***REMOVED******REMOVED*** 2. How to Swap Tokens
+## 2. How to Swap Tokens
 
 Trading on SupaDAO DEX is designed to be frictionless:
 
@@ -31,21 +31,21 @@ Trading on SupaDAO DEX is designed to be frictionless:
 
 ---
 
-***REMOVED******REMOVED*** 3. How to Provide Liquidity and Earn Fees
+## 3. How to Provide Liquidity and Earn Fees
 
 When you deposit tokens into a pool, you become a **Liquidity Provider (LP)**. Every time another user trades against that pool, they pay a small fee (e.g., 0.30%), which is distributed directly to liquidity providers.
 
-***REMOVED******REMOVED******REMOVED*** Choosing the Right Pool Type:
+### Choosing the Right Pool Type:
 - **Choose Concentrated Pools** if you are trading volatile tokens and want to focus your money in a specific price range to maximize fee earnings.
 - **Choose Stable Pools** if you hold stablecoins (like USDC and USDT) and want to earn passive yield with minimal price fluctuation.
 - **Choose Bin Pools** if you want to supply liquidity at specific discrete price steps with zero intra-bin slippage.
 
-***REMOVED******REMOVED******REMOVED*** Position Management
+### Position Management
 Your liquidity positions are tokenized as unique NFTs in your wallet. You can check your accrued fees, add more tokens, or withdraw your liquidity at any time.
 
 ---
 
-***REMOVED******REMOVED*** 4. Understanding Internal Vault Claims (ERC-6909)
+## 4. Understanding Internal Vault Claims (ERC-6909)
 
 When trading multiple tokens in a row, transferring physical tokens across the blockchain repeatedly costs substantial gas fees. 
 
@@ -56,7 +56,7 @@ SupaDAO DEX features an internal claims system (ERC-6909):
 
 ---
 
-***REMOVED******REMOVED*** 5. Important Risks to Keep in Mind
+## 5. Important Risks to Keep in Mind
 
 Decentralized trading involves real risks that every user should understand:
 - **Price Volatility**: Token values fluctuate constantly based on global market conditions.

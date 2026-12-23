@@ -1,4 +1,4 @@
-***REMOVED***!/usr/bin/env python3
+#!/usr/bin/env python3
 """Export frontend ABIs + a complete custom-error selector table from the via-IR build (`out/`).
 
 usage: script/export-abis.py <dest-dir>      (run `forge build` first; default profile = via-IR)
@@ -51,14 +51,14 @@ def main(dest):
         for s, h in json.loads(out.stdout).items():
             declared.append((lib, s, "0x" + h))
     abi_selectors = set(sel.values())
-    lines = [f"***REMOVED*** SupaDex custom errors — selectors (from via-IR ABIs, branch feat/remediation-2-2026-10-21 @ {head}"
+    lines = [f"# SupaDex custom errors — selectors (from via-IR ABIs, branch feat/remediation-2-2026-10-21 @ {head}"
              f"{' + uncommitted contract changes' if dirty else ''})", "",
              f"{len(errs)} distinct errors in the {len(CONTRACTS)} exported ABIs. Merge engine/plugin ABIs when decoding "
              "reverts: errors bubble up from engines and plugins.", "",
              "| selector | signature | emitted by (ABI) |", "|---|---|---|"]
     for s in sorted(errs, key=lambda x: x.lower()):
         lines.append(f"| {sel[s]} | {s} | {', '.join(sorted(errs[s]))} |")
-    lines += ["", "***REMOVED******REMOVED*** All declared errors (source libraries)", "",
+    lines += ["", "## All declared errors (source libraries)", "",
               "`in ABI = no` means the error is declared but never thrown on any compiled path. The frontend can ignore it.", "",
               "| library | declared signature (UDVT names as in source) | selector | in ABI |", "|---|---|---|---|"]
     for lib, s, h in sorted(declared, key=lambda x: (x[0], x[1].lower())):

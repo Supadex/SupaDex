@@ -1,4 +1,4 @@
-***REMOVED*** SupaDex Architecture Specification (V1)
+# SupaDex Architecture Specification (V1)
 
 > **Implementation status (updated 2026-10-21, security-fix branch `fix/baseline-security-2026-10-21`).**
 > The diagrams below describe the design intent. Where they differ, this box is authoritative for the code:
@@ -14,14 +14,14 @@
 > - **Anti-JIT vesting** evaluates the haircut on every liquidity modification, including additions. Adding liquidity restarts the position's residency clock.
 > - No independent external audit has been performed.
 
-***REMOVED******REMOVED*** 1. Executive Summary
+## 1. Executive Summary
 **SupaDex** is a next-generation decentralized Automated Market Maker (AMM) engineered to surpass Uniswap V4. By addressing systemic flaws in current singleton and concentrated liquidity designs—notably Loss-Versus-Rebalancing (LVR), JIT liquidity exploitation, hook gas overhead, rigid non-upgradeable singletons, and multi-curve inflexibility—SupaDex establishes a high-performance, LVR-resistant, multi-curve exchange engine.
 
 ---
 
-***REMOVED******REMOVED*** 2. Uniswap V4 Flaws & SupaDex Innovations
+## 2. Uniswap V4 Flaws & SupaDex Innovations
 
-***REMOVED******REMOVED******REMOVED*** 2.1 Flaw Breakdown & Solutions
+### 2.1 Flaw Breakdown & Solutions
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -57,7 +57,7 @@
 
 ---
 
-***REMOVED******REMOVED*** 3. High-Level System Architecture
+## 3. High-Level System Architecture
 
 ```
                                       ┌───────────────────────────────────────┐
@@ -112,9 +112,9 @@
 
 ---
 
-***REMOVED******REMOVED*** 4. Core Subsystems
+## 4. Core Subsystems
 
-***REMOVED******REMOVED******REMOVED*** 4.1 Transient Delta Ledger & Flash Accounting
+### 4.1 Transient Delta Ledger & Flash Accounting
 - In SupaDex, all swaps, liquidity modifications, and donations do not trigger immediate ERC-20 transfers.
 - Instead, operations modify a transient balance delta: `BalanceDelta = (int128 amount0, int128 amount1)`.
 - The caller must resolve all non-zero deltas before the end of the `unlock` callback via:
@@ -123,20 +123,20 @@
   3. `mint(Currency currency, address recipient, uint256 amount)`: Vault mints ERC-6909 claim tokens.
   4. `burn(Currency currency, uint256 amount)`: Vault burns ERC-6909 claim tokens to offset delta.
 
-***REMOVED******REMOVED******REMOVED*** 4.2 LVR-Mitigation & Volatility-Adaptive Pricing
+### 4.2 LVR-Mitigation & Volatility-Adaptive Pricing
 - Loss-Versus-Rebalancing occurs when external reference prices change faster than on-chain pool prices, enabling latency arbitrageurs to extract value from passive LPs.
 - SupaDex includes an integrated Dynamic Volatility Spread:
   $$\text{Fee}(t) = \text{BaseFee} + \gamma \cdot \sigma_{\text{inst}}(t) \cdot e^{-\lambda (t - t_{\text{last}})}$$
   where $\sigma_{\text{inst}}$ is instantaneous tick volatility and $\lambda$ is the fee decay half-life. Arbitrage bursts automatically spike fees, converting toxic MEV into LP revenue.
 
-***REMOVED******REMOVED******REMOVED*** 4.3 Anti-JIT Liquidity Vesting Shield
+### 4.3 Anti-JIT Liquidity Vesting Shield
 - JIT attackers provide liquidity for single-block trades and extract fees with zero inventory risk.
 - SupaDex tracks a deposit block per position (reset on every top-up) and linearly vests accrued swap fees, evaluated on every liquidity modification:
   - $\text{vestedBps} = \min(\lfloor \Delta_{\text{blocks}} \cdot 10\,000 / K \rfloor,\, 10\,000)$ where $K = \texttt{minResidencyBlocks}$.
   - Unvested fee share is confiscated via `feesHookDelta` (principal is never haircut) and credited to remaining in-range LPs through engine fee-growth `donate` (or `protocolFeesAccrued` if active liquidity is zero after exit).
   - Fee-collect pokes (`liquidityDelta = 0`) are subject to the same vesting schedule.
 
-***REMOVED******REMOVED******REMOVED*** 4.4 Multi-Curve Kernel Matrix
+### 4.4 Multi-Curve Kernel Matrix
 1. **CLAMM (Concentrated Liquidity AMM)**:
    - Optimized Q64.96 square root price math with bitmap-searched initialized ticks.
 2. **BinAMM (Discretized Bins)**:
@@ -151,23 +151,23 @@
 
 ---
 
-***REMOVED******REMOVED*** 5. Directory & Code Splitting Standards
+## 5. Directory & Code Splitting Standards
 
 ```
 contract/
-├── core/                        ***REMOVED*** Singleton Vault, PoolManager, Upgradeable Proxy
-├── periphery/                   ***REMOVED*** Routers, PositionManager, Multicall, Quoters
-├── interfaces/                  ***REMOVED*** Pure interface definitions (IPoolManager, IVault, etc.)
-├── errors/                      ***REMOVED*** Zero-string custom error declarations
-├── events/                      ***REMOVED*** Decoupled event logging contracts
-├── libraries/                   ***REMOVED*** Pure assembly math, transient storage, bitmaps
-├── types/                       ***REMOVED*** User-defined value types (Currency, PoolKey, PoolId, BalanceDelta)
-└── plugins/                     ***REMOVED*** Native plugins and external hook interfaces
+├── core/                        # Singleton Vault, PoolManager, Upgradeable Proxy
+├── periphery/                   # Routers, PositionManager, Multicall, Quoters
+├── interfaces/                  # Pure interface definitions (IPoolManager, IVault, etc.)
+├── errors/                      # Zero-string custom error declarations
+├── events/                      # Decoupled event logging contracts
+├── libraries/                   # Pure assembly math, transient storage, bitmaps
+├── types/                       # User-defined value types (Currency, PoolKey, PoolId, BalanceDelta)
+└── plugins/                     # Native plugins and external hook interfaces
 ```
 
 ---
 
-***REMOVED******REMOVED*** 6. Security Invariants & Formal Verification Targets
+## 6. Security Invariants & Formal Verification Targets
 
 1. **Delta Conservation Invariant**: At the end of every `unlock()` execution, all currency deltas in transient storage MUST equal zero.
 2. **Vault Solvency Invariant**: For every token, $\text{Vault Balance} + \sum \text{Reserves} \ge \sum \text{ERC6909 Claims}$.

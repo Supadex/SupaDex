@@ -1,11 +1,11 @@
-***REMOVED*** Invariant Revert Classification (T-6)
+# Invariant Revert Classification (T-6)
 
 > SupaDEX internal pre-audit §5 T-6: `fail_on_revert = false` in `foundry.toml`
 > (`[invariant]` and `[profile.ci.invariant]`) means Foundry silently discards any
 > invariant-handler call that reverts. Only
 > `CrossProtocolInvariant.invariant_noUnexpectedReverts` partly mitigated this.
 >
-> Resolution (PR ***REMOVED***7 audit closure, branch `audit/t6-strict-revert`):
+> Resolution (PR #7 audit closure, branch `audit/t6-strict-revert`):
 > 1. **No global flip.** Per the founder, `fail_on_revert` stays `false` globally:
 >    handlers intentionally encounter expected economic reverts (slippage protection,
 >    liquidity constraints, configured bounds). A global flip would turn legitimate
@@ -26,7 +26,7 @@
 > 5. **Regression tests** in `test/invariant/StrictRevertRegression.t.sol` prove
 >    unexpected reverts are detected and expected reverts do not false-positive.
 
-***REMOVED******REMOVED*** Contexts
+## Contexts
 
 | Context | Bit | Granted to |
 |---|---|---|
@@ -38,9 +38,9 @@
 A selector is expected ONLY in the contexts that name it. E.g. `DeltaOverflow` is
 expected under `CTX_EXTREME` and UNEXPECTED everywhere else.
 
-***REMOVED******REMOVED*** Per-revert classification
+## Per-revert classification
 
-***REMOVED******REMOVED******REMOVED*** EXPECTED — economic (CTX_ECONOMIC)
+### EXPECTED — economic (CTX_ECONOMIC)
 
 Legitimate market/pool behaviour: the operation was refused for a priced, bounded
 reason and the caller can retry with a different size/price. None of these indicates
@@ -67,7 +67,7 @@ a protocol failure.
 | `PeripheryErrors.ZeroLiquidity` | Zero-liquidity position call | Strict (positionMint/decrease) | Zero-size input validation. |
 | `PeripheryErrors.ETHTransferFailed` / `VaultErrors.ETHTransferFailed` | Recipient contract cannot receive ETH | Strict (router/position, recipient leg) | Recipient property (L-05), not a protocol failure. Strict-suite recipients are EOAs, so this is expected to have zero occurrences there. |
 
-***REMOVED******REMOVED******REMOVED*** EXPECTED — input validation (CTX_INPUT)
+### EXPECTED — input validation (CTX_INPUT)
 
 Caller-supplied parameters were malformed. These are input errors, not protocol
 failures. They should never fire in the fixed-parameter strict suite; they are
@@ -94,7 +94,7 @@ instead of discarding them.
 | `PeripheryErrors.PositionNotFound` | Position token id has zero liquidity / unknown to caller |
 | `TokenDoesNotExist` (Solady ERC721) | Non-existent NFT id |
 
-***REMOVED******REMOVED******REMOVED*** EXPECTED — extreme magnitude (CTX_EXTREME only)
+### EXPECTED — extreme magnitude (CTX_EXTREME only)
 
 The C-01 checked-arithmetic guards firing exactly as designed. Granted ONLY to the
 `mintClaims` op, which fuzzes the full `uint256` amount domain. Anywhere else these
@@ -120,7 +120,7 @@ Per-call cap (not a protocol bound): cumulative claims holdings can exceed
 the single call at `int128.max`; `mintClaims` alone keeps the full domain so the
 guard is still exercised there.
 
-***REMOVED******REMOVED******REMOVED*** EXPECTED — access control (CTX_ACCESS only)
+### EXPECTED — access control (CTX_ACCESS only)
 
 Granted ONLY to the unauthorized-caller probe, where a revert IS the expected
 (secure) outcome. Anywhere else these are UNEXPECTED (a legitimate caller being
@@ -144,7 +144,7 @@ denied is a bug).
 | `PoolErrors.InvalidProtocolFeeController` | `setProtocolFee` from a non-controller |
 | `PoolErrors.NotGovernance` | Governance-only call (e.g. Stable `rampA`) from a non-governance caller |
 
-***REMOVED******REMOVED******REMOVED*** UNEXPECTED — protocol failures (must never be silently ignored)
+### UNEXPECTED — protocol failures (must never be silently ignored)
 
 Anything not listed above, including every item below. If one of these fires in a
 handler, `invariant_noUnexpectedReverts` fails the suite — that is the point.
@@ -174,7 +174,7 @@ handler, `invariant_noUnexpectedReverts` fails the suite — that is the point.
 | `CircuitBreakerErrors.PoolPaused` / `CurvePaused` / `VaultPaused` | No suite pauses anything; a pause revert means unexpected state changed under the run. (If a future suite deliberately pauses, it must grant an explicit pause context — do not add these to the economic set.) |
 | `GovernanceErrors.*`, `FeeCollectorErrors.*`, `RolesErrors.*`, `PluginWhitelistErrors.*` | Governance/fee/role failures; not reachable from invariant op handlers. |
 
-***REMOVED******REMOVED*** What was NOT classified (residual)
+## What was NOT classified (residual)
 
 - **CrossProtocolInvariant's own `_classify` was left untouched.** It classifies
   only 4 selectors (`InsufficientLiquidity`, `ZeroSwapAmount`,
@@ -193,19 +193,19 @@ handler, `invariant_noUnexpectedReverts` fails the suite — that is the point.
   `assertLe(haircut, fees)`, which still reverts (and is discarded by) the handler
   call under `fail_on_revert = false`. Counting it as a mismatch is follow-up work.
 
-***REMOVED******REMOVED*** Running the strict suite
+## Running the strict suite
 
 ```sh
-***REMOVED*** Strict profile: fail_on_revert = true (only here — never globally).
+# Strict profile: fail_on_revert = true (only here — never globally).
 FOUNDRY_PROFILE=strict forge test --match-contract StrictRevertInvariantTest -vv
 FOUNDRY_PROFILE=strict forge test --match-contract StrictRevertRegressionTest -vv
 
-***REMOVED*** Existing suites keep the ci profile (fail_on_revert = false) but now fail on
-***REMOVED*** any classified-unexpected revert via their invariant_noUnexpectedReverts.
+# Existing suites keep the ci profile (fail_on_revert = false) but now fail on
+# any classified-unexpected revert via their invariant_noUnexpectedReverts.
 FOUNDRY_PROFILE=ci forge test --match-contract "InvariantTest" -vv
 ```
 
-***REMOVED******REMOVED*** CI snippet
+## CI snippet
 
 See `~/workspace/goals/supadex-production-readiness/hidden_files/audit-closure/phase-3-strict-revert.md`
 for the exact YAML job to add to `.github/workflows/test.yml` (not edited here, per task).
